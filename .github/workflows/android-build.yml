@@ -43,11 +43,11 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Android SDK vorbereiten
-        uses: android-actions/setup-android@v3
-
-      - name: Android 16 SDK installieren
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Android 16 SDK prüfen
+        run: |
+          if [[ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" || ! -d "$ANDROID_HOME/build-tools/36.0.0" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+          fi
 
       - name: Pakete installieren
         run: pnpm install --frozen-lockfile
