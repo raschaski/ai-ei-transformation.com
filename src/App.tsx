@@ -55,6 +55,9 @@ interface InstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
 }
 
+const profileUrl = "https://the-undercover-trainer.com/#ueber-mich";
+const studioUrl = "https://undercover-studio.de/seller/the-undercover-trainer-produkte-community-kurse-97798846";
+
 const today = new Date().toISOString().slice(0, 10);
 
 const emptyCheckIn: CheckInInput = {
@@ -585,10 +588,10 @@ function Welcome({ onStartDemo }: { onStartDemo: () => void }) {
               <span><Heart size={20}/><b>Emotionale Gesundheit im Fokus</b></span>
             </div>
             <p className="about-more-link">
-              Hier finden Sie <a href="https://the-undercover-trainer.com/startseite.html" target="_blank" rel="noreferrer">weitere Informationen über mich und meine Expertisen <ChevronRight size={14}/></a>
+              Hier finden Sie <a href={profileUrl} target="_blank" rel="noreferrer">mehr über mich und meine Arbeit <ChevronRight size={14}/></a>
             </p>
             <p className="about-more-link">
-              Hier finden Sie <a href="https://alfima.com/rascha" target="_blank" rel="noreferrer">weitere digitale Produkte <ChevronRight size={14}/></a>
+              Hier finden Sie <a href={studioUrl} target="_blank" rel="noreferrer">meine digitalen Produkte im Undercover Studio <ChevronRight size={14}/></a>
             </p>
           </div>
         </section>
@@ -738,8 +741,8 @@ function BrandStory() {
           menschlich gesunden Umgang mit KI im Arbeitsalltag.
         </p>
         <div className="brand-story-actions">
-          <a className="secondary-button" href="https://the-undercover-trainer.com/ueber_uns.html" target="_blank" rel="noreferrer">Mehr über Rascha</a>
-          <a className="secondary-button" href="https://alfima.com/rascha" target="_blank" rel="noreferrer">Weitere digitale Produkte</a>
+          <a className="secondary-button" href={profileUrl} target="_blank" rel="noreferrer">Mehr über Rascha</a>
+          <a className="secondary-button" href={studioUrl} target="_blank" rel="noreferrer">Zum Undercover Studio</a>
           <a className="text-link" href="mailto:trainer@the-undercover-trainer.com">Kontakt aufnehmen <ChevronRight size={17} /></a>
         </div>
       </div>
